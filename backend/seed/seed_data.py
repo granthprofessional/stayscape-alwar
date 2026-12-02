@@ -261,10 +261,41 @@ REVIEWS = [
 
 IMAGE_BASE = "https://picsum.photos/seed"
 
+# slug -> (hero photo #, [gallery extras], room photo #) — same mapping as
+# assign_photos.py so fresh (cloud) databases get the real bundled photos.
+PHOTO_MAP = {
+    "bala-qila-heritage-haveli":   (13, [41, 46], 44),
+    "kesroli-hill-fort-retreat":   (8,  [31, 47], 26),
+    "tijara-fort-palace-stay":     (12, [45, 42], 3),
+    "siliserh-lake-resort":        (34, [2, 43], 14),
+    "sariska-wilderness-resort":   (10, [15, 27], 16),
+    "green-valley-resort-alwar":   (35, [5, 37], 28),
+    "vinay-vilas-palace-boutique": (33, [7, 22], 20),
+    "laxman-garh-haveli":          (1,  [23, 48], 36),
+    "rajputana-residency-alwar":   (6,  [17, 21], 19),
+    "alwar-city-lights-hotel":     (30, [32, 18], 29),
+    "mojor-lake-view-guest-house": (9,  [43, 49], 4),
+    "railway-inn-alwar":           (39, [40, 45], 38),
+}
 
-def _img(slug: str, width: int = 900, height: int = 600) -> str:
-    """Deterministic placeholder photo (demo-only, works with internet)."""
-    return f"{IMAGE_BASE}/{slug}/{width}/{height}"
+
+def _img(key: str, width: int = 900, height: int = 600) -> str:
+    """Local photo for a hotel/gallery/room key; falls back to a placeholder."""
+    import re
+    m = re.match(r"^(.*?)(-room(?:-\d+)?|-[123])$", key)
+    base, suffix = (m.group(1), m.group(2)) if m else (key, None)
+    photo = PHOTO_MAP.get(base)
+    if photo:
+        hero, extras, room = photo
+        if suffix is None:
+            n = hero
+        elif suffix.startswith("-room"):
+            idx = 0 if suffix == "-room" else int(suffix.rsplit("-", 1)[-1])
+            n = room if idx == 0 else extras[(idx - 1) % len(extras)]
+        else:  # gallery slot 1..3 -> [hero, extra1, extra2]
+            n = [hero, extras[0], extras[1]][int(suffix[1:]) - 1]
+        return f"/assets/hotels/pool-{n:02d}.jpg"
+    return f"{IMAGE_BASE}/{key}/{width}/{height}"
 
 
 def seed() -> None:
@@ -318,7 +349,7 @@ def seed() -> None:
                 db.flush()
                 created += 1
 
-                for room in data["rooms"]:
+                for ri, room in enumerate(data["rooms"]):
                     db.add(Room(
                         hotel_id=hotel.id,
                         name=room["name"],
@@ -327,7 +358,7 @@ def seed() -> None:
                         capacity=room["capacity"],
                         bed_type=room["bed_type"],
                         total_rooms=room["total_rooms"],
-                        image=_img(f"{hotel.slug}-room"),
+                        image=_img(f"{hotel.slug}-room-{ri}"),
                         amenities=["Free WiFi", "AC", "Attached Bathroom", "TV"],
                     ))
 
