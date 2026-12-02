@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Stayscape Alwar — Heritage, Resorts & Budget Stays in Alwar, Rajasthan</title>
+  <meta name="description" content="Book heritage stays, resorts and budget hotels across Alwar, Rajasthan — instant confirmation." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/interactions.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html">
+        <span class="mark">🏰</span>
+        <span>Stayscape <em>Alwar</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html" class="active">Home</a>
+        <a href="/pages/hotels.html">Hotels</a>
+        <a href="/pages/hotels.html#map">Map</a>
+        <a href="/pages/dashboard.html">My Bookings</a>
+        <a href="/pages/dashboard.html#wishlist">Wishlist</a>
+      </nav>
+      <div class="row" style="gap:10px">
+        <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
+        <div class="row" id="navAuth" style="gap:8px"></div>
+        <button class="icon-btn hamburger" id="hamburger" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <div class="container hero-inner">
+      <span class="eyebrow reveal in">Alwar · Rajasthan · Instant Booking</span>
+      <h1 class="reveal in" data-delay="1">Find your next <span class="shine">royal escape</span> in Alwar</h1>
+      <p class="reveal in" data-delay="2">
+        Heritage havelis, lakeside resorts and cosy budget stays — all in one place.
+        Live availability, instant confirmation and secure payments — everything for the perfect stay.
+      </p>
+      <div class="hero-stats reveal in" data-delay="3">
+        <div class="stat"><b class="counter" data-count="12">0</b><span>Sample Hotels</span></div>
+        <div class="stat"><b class="counter" data-count="29">0</b><span>Room Types</span></div>
+        <div class="stat"><b class="counter" data-count="4">0</b><span>Categories</span></div>
+        <div class="stat"><b class="counter" data-count="1000">0</b><span>Happy Guests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Search bar ===== -->
+  <div class="container">
+    <form class="search-card reveal in" id="searchForm" data-delay="1">
+      <div class="field">
+        <label for="q">Destination</label>
+        <input class="input" id="q" placeholder="Search hotel or area in Alwar…" />
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select class="select" id="category">
+          <option value="">All categories</option>
+          <option value="budget">Budget</option>
+          <option value="mid-range">Mid-range</option>
+          <option value="heritage">Heritage</option>
+          <option value="resort">Resort</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="check_in">Check-in</label>
+        <input class="input" type="date" id="check_in" />
+      </div>
+      <div class="field">
+        <label for="check_out">Check-out</label>
+        <input class="input" type="date" id="check_out" />
+      </div>
+      <button class="btn btn-gold" type="submit">🔍 Search stays</button>
+    </form>
+  </div>
+
+  <!-- ===== Offers marquee ===== -->
+  <div class="marquee mt-4" aria-hidden="true">
+    <div class="track">
+      <span>🎟 WELCOME10 — flat 10% off for new guests</span>
+      <span>🌟 FESTIVE15 — 15% off on stays above ₹3,000</span>
+      <span>🎓 STUDENT20 — 20% off for students</span>
+      <span>💳 UPI · Cards · Net-banking — simulated payments only</span>
+      <span>🎟 WELCOME10 — flat 10% off for new guests</span>
+      <span>🌟 FESTIVE15 — 15% off on stays above ₹3,000</span>
+      <span>🎓 STUDENT20 — 20% off for students</span>
+      <span>💳 UPI · Cards · Net-banking — simulated payments only</span>
+    </div>
+  </div>
+
+  <!-- ===== Categories ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Browse by style</span>
+        <h2>Stay your way</h2>
+        <p>Four handpicked categories of sample hotels across Alwar district.</p>
+      </div>
+      <div class="grid grid-4" id="categoryGrid">
+        <div class="cat-tile reveal tilt" data-delay="1" data-cat="heritage">
+          <span class="emoji">🏛️</span><b>Heritage</b><span>Forts & havelis</span>
+        </div>
+        <div class="cat-tile reveal tilt" data-delay="2" data-cat="resort">
+          <span class="emoji">🏝️</span><b>Resorts</b><span>Lakes & wilderness</span>
+        </div>
+        <div class="cat-tile reveal tilt" data-delay="3" data-cat="mid-range">
+          <span class="emoji">🏨</span><b>Mid-range</b><span>Comfort & value</span>
+        </div>
+        <div class="cat-tile reveal tilt" data-delay="4" data-cat="budget">
+          <span class="emoji">🛏️</span><b>Budget</b><span>Simple & cosy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured hotels ===== -->
+  <section class="section" style="background: var(--surface-2)">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Guest favourites</span>
+        <h2>Featured stays in Alwar</h2>
+        <p>Top-rated stays across Alwar — handpicked for comfort and value.</p>
+      </div>
+      <div class="grid grid-3" id="featuredGrid"><!-- skeleton injected by JS --></div>
+      <div class="center mt-4 reveal">
+        <a href="/pages/hotels.html" class="btn btn-navy">View all hotels →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Why us ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why Stayscape</span>
+        <h2>Booking made delightfully simple</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="feature reveal" data-delay="1">
+          <div class="ico">⚡</div><h3>Real-time availability</h3>
+          <p>Free-room counts update instantly as bookings are made.</p>
+        </div>
+        <div class="feature reveal" data-delay="2">
+          <div class="ico">🔒</div><h3>Secure login</h3>
+          <p>JWT sessions and bcrypt-hashed passwords — the real way, with sample accounts.</p>
+        </div>
+        <div class="feature reveal" data-delay="3">
+          <div class="ico">💳</div><h3>Simulated payments</h3>
+          <p>Practice checkout with UPI/card/net-banking — no money ever moves.</p>
+        </div>
+        <div class="feature reveal" data-delay="4">
+          <div class="ico">🗺️</div><h3>Interactive map</h3>
+          <p>OpenStreetMap with GPS locating and directions to every hotel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="panel reveal center" style="background:linear-gradient(140deg,#0B1F3A,#1B3E6B); color:#fff; border:none; padding:clamp(34px,6vw,64px)">
+        <span class="eyebrow" style="color:var(--gold-2)">Ready to explore?</span>
+        <h2 style="font-size:clamp(24px,4vw,38px); margin:10px 0">Your Alwar story starts here</h2>
+        <p style="color:#C6D4E6; max-width:56ch; margin:0 auto 24px">
+          Create your account in 30 seconds and enjoy a seamless booking experience — search,
+          wishlist, checkout and receipts, all in one place.
+        </p>
+        <div class="row" style="justify-content:center">
+          <a href="/pages/register.html" class="btn btn-gold">Get started free</a>
+          <a href="/pages/login.html" class="btn btn-ghost" style="color:#fff; border-color:rgba(255,255,255,.4)">I have an account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <a class="brand" href="/index.html" style="color:#fff"><span class="mark">🏰</span> Stayscape <em class="gold">Alwar</em></a>
+          <p style="margin-top:12px; font-size:14.5px; max-width:44ch">
+            A full-stack hotel booking platform built with FastAPI, PostgreSQL and vanilla web
+            technologies — as a college project.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="/pages/hotels.html">All hotels</a>
+          <a href="/pages/hotels.html#map">Hotel map</a>
+          <a href="/pages/hotels.html?category=heritage">Heritage stays</a>
+          <a href="/pages/hotels.html?category=resort">Resorts</a>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <a href="/pages/login.html">Log in</a>
+          <a href="/pages/register.html">Sign up</a>
+          <a href="/pages/dashboard.html">My bookings</a>
+          <a href="/pages/dashboard.html#wishlist">Wishlist</a>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <a href="/api/docs">API docs</a>
+          <a href="/api/health">Health check</a>
+          <a href="/pages/admin.html">Admin dashboard</a>
+        </div>
+      </div>
+      <div class="demo-note">🔒 Secure payments · Instant confirmation · Free cancellation on select rates · 24×7 support</div>
+      <p class="copy">© 2026 Stayscape Alwar · All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Log in — Stayscape Alwar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/interactions.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html"><span class="mark">🏰</span><span>Stayscape <em>Alwar</em></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html">Home</a>
+        <a href="/pages/hotels.html">Hotels</a>
+        <a href="/pages/dashboard.html">My Bookings</a>
+      </nav>
+      <div class="row" style="gap:10px">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="icon-btn hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <div class="panel auth-card">
+      <div class="head">
+        <div class="mark">🏰</div>
+        <h1>Welcome back</h1>
+        <p class="muted text-sm">Access your bookings, wishlist and exclusive offers</p>
+      </div>
+
+      <div id="alertBox"></div>
+
+      <form class="form-grid" id="loginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn-gold btn-block" type="submit" id="submitBtn">Log in →</button>
+      </form>
+
+      <div class="row mt-3" style="gap:10px; align-items:center; color:var(--muted); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase">
+        <span style="flex:1; height:1px; background:var(--line)"></span> or <span style="flex:1; height:1px; background:var(--line)"></span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block mt-3" id="googleBtn" style="font-weight:700">
+        <span style="color:#EA4335; font-weight:900">G</span>&nbsp; Continue with Google
+      </button>
+
+      <div class="demo-creds">
+        <b>⚡ Quick login:</b>
+        <div class="row mt-1" style="gap:8px; flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost btn-sm" data-fill="demo@stayscape.demo|Demo@123">👤 User demo</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-fill="admin@stayscape.demo|Admin@123">🛠 Admin demo</button>
+        </div>
+      </div>
+
+      <p class="center text-sm mt-2">
+        New here? <a href="/pages/register.html" class="gold" style="font-weight:700">Create an account</a>
+        · <a href="#" id="forgotLink" class="muted">Forgot password?</a>
+      </p>
+      <p class="center text-sm muted mt-1">By continuing you agree to our Terms & Privacy Policy.</p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/js/google-auth.js"></script>
+</body>
+</html>

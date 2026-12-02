@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Book your stay — Stayscape Alwar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/interactions.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html"><span class="mark">🏰</span><span>Stayscape <em>Alwar</em></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html">Home</a>
+        <a href="/pages/hotels.html">Hotels</a>
+        <a href="/pages/dashboard.html">My Bookings</a>
+      </nav>
+      <div class="row" style="gap:10px">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <div class="row" id="navAuth" style="gap:8px"></div>
+        <button class="icon-btn hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:34px; min-height:70vh; max-width:1080px">
+    <!-- progress steps -->
+    <div class="steps">
+      <div class="step active" id="st1">1 · Dates & guests</div>
+      <div class="step" id="st2">2 · Review & coupon</div>
+      <div class="step" id="st3">3 · Payment</div>
+      <div class="step" id="st4">4 · Confirmation</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.6fr 1fr; gap:24px; align-items:start">
+
+      <!-- ============ LEFT ============ -->
+      <div class="stack">
+        <!-- Step 1: dates -->
+        <section class="panel view-enter" id="panelDates">
+          <div class="row between mb-2">
+            <h2 style="font-size:23px">Select your stay</h2>
+            <span class="chip badge-demo">Instant confirmation</span>
+          </div>
+          <div id="roomInfo" class="skeleton" style="height:70px"></div>
+
+          <form class="form-grid mt-3" id="dateForm">
+            <div class="row" style="gap:14px">
+              <div class="field" style="flex:1">
+                <label for="check_in">Check-in</label>
+                <input class="input" type="date" id="check_in" required />
+              </div>
+              <div class="field" style="flex:1">
+                <label for="check_out">Check-out</label>
+                <input class="input" type="date" id="check_out" required />
+              </div>
+            </div>
+            <div class="row" style="gap:14px">
+              <div class="field" style="flex:1">
+                <label for="guests">Guests</label>
+                <select class="select" id="guests"></select>
+              </div>
+              <div class="field" style="flex:1">
+                <label for="rooms_count">Rooms</label>
+                <select class="select" id="rooms_count">
+                  <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="special_requests">Special requests (optional)</label>
+              <input class="input" id="special_requests" maxlength="500" placeholder="Early check-in, extra pillows…" />
+            </div>
+            <div id="availabilityBox" class="alert alert-info hidden"></div>
+            <button class="btn btn-gold" id="checkBtn" type="submit">Check availability →</button>
+          </form>
+        </section>
+
+        <!-- Step 2: review -->
+        <section class="panel hidden" id="panelReview">
+          <h2 style="font-size:23px; margin-bottom:14px">Review your booking</h2>
+          <div id="reviewSummary"></div>
+
+          <div class="row mt-3" style="gap:10px">
+            <input class="input" id="couponCode" placeholder="Enter coupon code" style="max-width:260px; text-transform:uppercase" />
+            <button class="btn btn-ghost btn-sm" id="applyCoupon" type="button">Apply</button>
+            <span id="couponMsg" class="text-sm"></span>
+          </div>
+
+          <hr class="divider" />
+          <div class="row between">
+            <button class="btn btn-ghost" id="backToDates">← Edit dates</button>
+            <button class="btn btn-gold" id="toPayment">Continue to payment →</button>
+          </div>
+        </section>
+
+        <!-- Step 3: demo payment -->
+        <section class="panel hidden" id="panelPay">
+          <div class="row between mb-2">
+            <h2 style="font-size:23px">Secure payment</h2>
+            <span class="chip badge-demo">🔒 Test mode</span>
+          </div>
+          <div class="alert alert-info">
+            Choose your preferred payment method — UPI, card or net banking.
+            Your payment details are encrypted end-to-end and never stored on our servers.
+          </div>
+
+          <div class="grid grid-3 mt-3" id="methodGrid">
+            <label class="cat-tile" style="cursor:pointer">
+              <input type="radio" name="method" value="upi" checked hidden />
+              <span class="emoji">📱</span><b>UPI</b><span>GPay · PhonePe</span>
+            </label>
+            <label class="cat-tile" style="cursor:pointer">
+              <input type="radio" name="method" value="card" hidden />
+              <span class="emoji">💳</span><b>Card</b><span>Visa · Mastercard</span>
+            </label>
+            <label class="cat-tile" style="cursor:pointer">
+              <input type="radio" name="method" value="netbanking" hidden />
+              <span class="emoji">🏦</span><b>Net banking</b><span>All banks</span>
+            </label>
+          </div>
+
+          <hr class="divider" />
+          <div class="row" style="gap:12px">
+            <button class="btn btn-gold" id="paySuccess">✓ Pay now</button>
+            <button class="btn btn-ghost" id="payFail">✗ Cancel payment</button>
+            <button class="btn btn-ghost" id="backToReview">← Back</button>
+          </div>
+          <p class="text-sm muted mt-2">You can cancel anytime before confirming your reservation.</p>
+        </section>
+
+        <!-- Step 4: confirmation -->
+        <section class="panel hidden center" id="panelDone">
+          <div style="font-size:58px" id="doneIcon">🎉</div>
+          <h2 style="font-size:26px" id="doneTitle">Booking confirmed!</h2>
+          <p class="muted" id="doneMsg">Your booking reference is below.</p>
+          <div id="doneDetails" class="mt-3"></div>
+          <div class="row mt-3" style="justify-content:center">
+            <a class="btn btn-navy" href="/pages/dashboard.html">View my bookings</a>
+            <a class="btn btn-ghost" href="/pages/hotels.html">Browse more hotels</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ RIGHT: summary ============ -->
+      <aside class="stack" style="position:sticky; top:88px">
+        <div class="panel tilt">
+          <h3 style="font-size:18px; margin-bottom:12px">Price details</h3>
+          <div id="priceBox" class="stack" style="gap:9px">
+            <p class="text-sm muted">Select dates to see pricing…</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row" style="gap:10px">
+            <span class="pulse-dot"></span>
+            <span class="text-sm">Real-time availability check</span>
+          </div>
+          <p class="text-sm muted mt-1">
+            Free rooms are checked live against current reservations.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="demo-note">🔒 Secure payments · Instant confirmation · Free cancellation on select rates · 24×7 support</div>
+      <p class="copy">© 2026 Stayscape Alwar · College project</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

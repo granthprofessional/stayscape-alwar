@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Admin Dashboard — Stayscape Alwar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/interactions.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html"><span class="mark">🏰</span><span>Stayscape <em>Alwar</em></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/pages/dashboard.html">User view</a>
+        <a href="/pages/hotels.html">Hotels</a>
+        <a href="/api/docs">API docs</a>
+      </nav>
+      <div class="row" style="gap:10px">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <div class="row" id="navAuth" style="gap:8px"></div>
+        <button class="icon-btn hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:34px; min-height:70vh">
+    <div class="row between mb-2">
+      <div>
+        <span class="eyebrow gold" style="letter-spacing:3px; font-size:12px; font-weight:700">ADMIN PANEL</span>
+        <h1 style="font-size:clamp(26px,4vw,36px)">Dashboard overview</h1>
+      </div>
+      <span class="chip badge-demo">Live dashboard</span>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid grid-4 mb-2">
+      <div class="kpi reveal"><b class="counter" data-count="0" id="kRevenue">0</b><span>Total revenue (₹)</span></div>
+      <div class="kpi reveal" data-delay="1"><b class="counter" data-count="0" id="kBookings">0</b><span>Total bookings</span></div>
+      <div class="kpi reveal" data-delay="2"><b class="counter" data-count="0" id="kUsers">0</b><span>Registered users</span></div>
+      <div class="kpi reveal" data-delay="3"><b class="counter" data-count="0" id="kHotels">0</b><span>Hotels listed</span></div>
+    </div>
+    <div class="grid grid-4 mb-2">
+      <div class="kpi reveal"><b class="counter" data-count="0" id="kConfirmed">0</b><span>Confirmed</span></div>
+      <div class="kpi reveal" data-delay="1"><b class="counter" data-count="0" id="kPending">0</b><span>Pending</span></div>
+      <div class="kpi reveal" data-delay="2"><b class="counter" data-count="0" id="kCancelled">0</b><span>Cancelled</span></div>
+      <div class="kpi reveal" data-delay="3"><b class="counter" data-count="0" id="kOccupancy">0</b><span>Occupancy %</span></div>
+    </div>
+
+    <!-- charts row -->
+    <div class="grid grid-2 mb-2" style="gap:24px">
+      <div class="panel">
+        <div class="row between mb-2"><h3 style="font-size:18px">Bookings · last 7 days</h3><span class="text-sm muted">live</span></div>
+        <div id="dayChart" class="row" style="align-items:flex-end; gap:10px; height:170px"></div>
+      </div>
+      <div class="panel">
+        <div class="row between mb-2"><h3 style="font-size:18px">Revenue by category</h3><span class="text-sm muted">₹ earned</span></div>
+        <div id="catChart" class="stack" style="gap:12px"></div>
+      </div>
+    </div>
+
+    <!-- tabs -->
+    <div class="row mb-2" style="gap:8px">
+      <button class="btn btn-navy btn-sm atab" data-tab="bookings">🧾 Bookings</button>
+      <button class="btn btn-ghost btn-sm atab" data-tab="hotels">🏨 Hotels</button>
+      <button class="btn btn-ghost btn-sm atab" data-tab="rooms">🛏 Rooms</button>
+      <button class="btn btn-ghost btn-sm atab" data-tab="users">👥 Users</button>
+      <button class="btn btn-ghost btn-sm atab" data-tab="payments">💳 Payments</button>
+    </div>
+
+    <!-- bookings -->
+    <section id="atab-bookings">
+      <div class="table-wrap"><table class="tbl" id="bookingsTbl">
+        <thead><tr><th>Ref</th><th>Guest</th><th>Hotel</th><th>Dates</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+        <tbody><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- hotels -->
+    <section id="atab-hotels" class="hidden">
+      <div class="row between mb-2">
+        <input class="input" id="hName" placeholder="Hotel name" style="max-width:260px" />
+        <button class="btn btn-gold btn-sm" id="addHotel">＋ Add hotel</button>
+      </div>
+      <div class="table-wrap"><table class="tbl" id="hotelsTbl">
+        <thead><tr><th>Name</th><th>Category</th><th>Rating</th><th>From</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- rooms -->
+    <section id="atab-rooms" class="hidden">
+      <div class="row between mb-2">
+        <select class="select" id="roomHotel" style="max-width:320px"><option value="">Choose a hotel…</option></select>
+        <button class="btn btn-gold btn-sm" id="addRoom">＋ Add room type</button>
+      </div>
+      <div class="table-wrap"><table class="tbl" id="roomsTbl">
+        <thead><tr><th>Room</th><th>Bed</th><th>Capacity</th><th>Price/night</th><th>Inventory</th><th>Actions</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Pick a hotel to list its rooms.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- users -->
+    <section id="atab-users" class="hidden">
+      <div class="table-wrap"><table class="tbl" id="usersTbl">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Bookings</th><th>Joined</th><th>Action</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- payments -->
+    <section id="atab-payments" class="hidden">
+      <div class="alert alert-info">Track every transaction — status updates automatically after checkout.</div>
+      <div class="table-wrap mt-2"><table class="tbl" id="payTbl">
+        <thead><tr><th>Transaction</th><th>Guest</th><th>Booking</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="demo-note">🔒 Secure payments · Instant confirmation · Free cancellation on select rates · 24×7 support</div>
+      <p class="copy">© 2026 Stayscape Alwar · College project</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

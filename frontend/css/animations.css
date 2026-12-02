@@ -1,0 +1,106 @@
+/* ============================================================
+   Stayscape Alwar — animations.css
+   Smooth micro-interactions: reveal-on-scroll, shimmer, tilt,
+   parallax, counters, page transitions. Respects reduced-motion.
+   ============================================================ */
+
+/* ---------- Smooth scrolling (buttery anchor + programmatic) ---------- */
+html { scroll-behavior: smooth; }
+
+/* ---------- Page load fade (subtle, GPU-friendly) ---------- */
+body { animation: fadeIn .45s var(--ease) both; }
+
+/* ---------- Reveal on scroll (staggered fade-up) ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); will-change: transform, opacity; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .10s; }
+.reveal[data-delay="2"] { transition-delay: .20s; }
+.reveal[data-delay="3"] { transition-delay: .30s; }
+.reveal[data-delay="4"] { transition-delay: .40s; }
+.reveal[data-delay="5"] { transition-delay: .50s; }
+.reveal.left  { transform: translateX(-40px); }
+.reveal.right { transform: translateX(40px); }
+.reveal.zoom  { transform: scale(.92); }
+
+/* ---------- View / page transition ---------- */
+.view-enter { animation: viewIn .55s var(--ease) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(16px) scale(.995); } to { opacity: 1; transform: none; } }
+
+/* ---------- Fade & rise (generic) ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes toastIn  { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Gold text shimmer ---------- */
+@keyframes shineText { to { background-position: 200% center; } }
+
+/* ---------- Skeleton shimmer ---------- */
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ---------- Floating blobs ---------- */
+@keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-26px) scale(1.06); } }
+
+/* ---------- Spinner ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Heart pop ---------- */
+@keyframes heartPop {
+  0% { transform: scale(1); } 40% { transform: scale(1.5); } 70% { transform: scale(.9); } 100% { transform: scale(1.14); }
+}
+
+/* ---------- Shake (validation) ---------- */
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); } 40%, 60% { transform: translateX(6px); }
+}
+
+/* ---------- Pulse dot (live availability) ---------- */
+.pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); position: relative; display: inline-block; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--success); animation: pulseRing 1.6s ease-out infinite;
+}
+@keyframes pulseRing { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+
+/* ---------- Card 3D tilt (JS adds --rx/--ry) ---------- */
+.tilt { transition: transform .5s var(--ease), box-shadow .5s var(--ease); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* ---------- Marquee (offers strip) ---------- */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee .track { display: inline-flex; gap: 44px; animation: marquee 26s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Number counters ---------- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---------- Confetti burst (demo booking success) ---------- */
+.confetti-piece {
+  position: fixed; width: 9px; height: 14px; z-index: 300; pointer-events: none; border-radius: 2px;
+  animation: confettiFall 1.6s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(78vh) rotate(720deg); opacity: 0; }
+}
+
+/* ---------- Progress bar (booking flow) ---------- */
+.progress-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress-bar > i {
+  display: block; height: 100%; width: var(--p, 0%); border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+  transition: width .7s var(--ease);
+}
+
+/* ---------- Parallax helper (JS sets --py) ---------- */
+.parallax { transform: translateY(var(--py, 0)); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

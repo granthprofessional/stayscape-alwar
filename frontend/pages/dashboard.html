@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>My Account — Stayscape Alwar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/interactions.css" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="/index.html"><span class="mark">🏰</span><span>Stayscape <em>Alwar</em></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html">Home</a>
+        <a href="/pages/hotels.html">Hotels</a>
+        <a href="/pages/dashboard.html" class="active">My Bookings</a>
+        <a href="/pages/dashboard.html#wishlist">Wishlist</a>
+      </nav>
+      <div class="row" style="gap:10px">
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <div class="row" id="navAuth" style="gap:8px"></div>
+        <button class="icon-btn hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:34px; min-height:70vh">
+
+    <!-- header -->
+    <div class="row between mb-2">
+      <div class="row" style="gap:16px">
+        <div class="mark" style="width:58px; height:58px; font-size:26px; border-radius:18px; background:linear-gradient(135deg,var(--navy-2),var(--navy-3)); color:var(--gold-2); display:grid; place-items:center" id="avatar">?</div>
+        <div>
+          <h1 style="font-size:27px" id="userName">Loading…</h1>
+          <p class="muted text-sm" id="userMeta">—</p>
+        </div>
+      </div>
+      <span class="chip badge-demo">Gold member</span>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid grid-4 mb-2">
+      <div class="kpi reveal"><b class="counter" data-count="0" id="kpiBookings">0</b><span>Bookings</span></div>
+      <div class="kpi reveal" data-delay="1"><b class="counter" id="kpiConfirmed">0</b><span>Confirmed</span></div>
+      <div class="kpi reveal" data-delay="2"><b class="counter" id="kpiSpent">₹0</b><span>Total spent</span></div>
+      <div class="kpi reveal" data-delay="3"><b class="counter" id="kpiWish">0</b><span>Wishlist</span></div>
+    </div>
+
+    <!-- tabs -->
+    <div class="row mb-2" style="gap:8px">
+      <button class="btn btn-navy btn-sm tab on" data-tab="bookings">🧾 My bookings</button>
+      <button class="btn btn-ghost btn-sm tab" data-tab="wishlist" id="wishlistTab">❤️ Wishlist</button>
+      <button class="btn btn-ghost btn-sm tab" data-tab="profile">👤 Profile</button>
+    </div>
+
+    <!-- ===== Bookings ===== -->
+    <section class="stack" id="tab-bookings">
+      <div id="bookingsList" class="stack">
+        <div class="skeleton" style="height:110px; border-radius:16px"></div>
+        <div class="skeleton" style="height:110px; border-radius:16px"></div>
+      </div>
+    </section>
+
+    <!-- ===== Wishlist ===== -->
+    <section class="stack hidden" id="tab-wishlist">
+      <div class="grid grid-3" id="wishlistGrid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="sk-card"><div class="skeleton sk-img"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Profile ===== -->
+    <section class="panel hidden" id="tab-profile" style="max-width:560px">
+      <h2 style="font-size:22px; margin-bottom:16px">Profile settings</h2>
+      <div id="profileAlert"></div>
+      <form class="form-grid" id="profileForm">
+        <div class="field"><label>Full name</label><input class="input" id="pName" minlength="2" maxlength="120" required /></div>
+        <div class="field"><label>Email</label><input class="input" id="pEmail" disabled /><span class="text-sm muted">Email cannot be changed</span></div>
+        <div class="field"><label>Phone</label><input class="input" id="pPhone" maxlength="20" /></div>
+        <button class="btn btn-gold" id="saveProfile" type="submit">Save changes</button>
+      </form>
+
+      <hr class="divider" />
+      <h3 style="font-size:18px; margin-bottom:12px">Change password</h3>
+      <form class="form-grid" id="pwForm">
+        <div class="field"><label>Current password</label><input class="input" type="password" id="pwCurrent" required /></div>
+        <div class="field"><label>New password</label><input class="input" type="password" id="pwNew" minlength="8" required /></div>
+        <button class="btn btn-ghost" id="savePw" type="submit">Update password</button>
+      </form>
+
+      <hr class="divider" />
+      <p class="text-sm muted">Your data is encrypted and never shared with third parties.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="demo-note">🔒 Secure payments · Instant confirmation · Free cancellation on select rates · 24×7 support</div>
+      <p class="copy">© 2026 Stayscape Alwar · College project</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

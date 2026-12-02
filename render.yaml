@@ -1,0 +1,28 @@
+# Render blueprint — Stayscape Alwar (free tier)
+# Deploy: push repo to GitHub → Render → New → Blueprint → pick repo
+services:
+  - type: web
+    name: stayscape-alwar
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: stayscape-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: http://localhost:8000,https://seventh-mold-politics-mas.trycloudflare.com
+      - key: DEMO_MODE
+        value: "true"
+      - key: PYTHON_VERSION
+        value: 3.12.8
+
+databases:
+  - name: stayscape-db
+    plan: free
+    databaseName: stayscape
+    user: stayscape
